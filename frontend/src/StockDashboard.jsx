@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 
 const API_BASE = "http://localhost:8000";
 const REFRESH = 30000;
-const GEMINI_API_KEY = "AIzaSyCSfLr1szDDA_tRqkhsLTFGf8bk_lM8uBQ";
+const GEMINI_API_KEY = process.env.REACT_APP_GEMINI_API_KEY || "";
 
 export default function StockDashboard({ initialSymbol }) {
   const startSym = initialSymbol || "AAPL";

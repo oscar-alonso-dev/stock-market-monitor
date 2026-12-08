@@ -29,12 +29,13 @@ from services.finnhub import (
 )
 
 app = FastAPI(title="Aurum Markets API", version="6.1.0")
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=False,
-                   allow_methods=["*"], allow_headers=["*"])
+_cors_origins = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:3000").split(",") if o.strip()]
+app.add_middleware(CORSMiddleware, allow_origins=_cors_origins, allow_credentials=False,
+                   allow_methods=["GET", "POST"], allow_headers=["Content-Type", "Authorization"])
 
-FMP_KEY    = os.getenv("FMP_KEY",    "hsAsc6Yt9nIwlYTAW1AUOBX7U6MQUNOL")
-EODHD_KEY  = os.getenv("EODHD_KEY", "69a1df0a3c8948.57484984")
-AV_KEY     = os.getenv("AV_KEY",    "BI5VML3VQQ0DV7WP")
+FMP_KEY    = os.getenv("FMP_KEY", "")
+EODHD_KEY  = os.getenv("EODHD_KEY", "")
+AV_KEY     = os.getenv("AV_KEY", "")
 FMP_BASE   = "https://financialmodelingprep.com/stable"
 EODHD_BASE = "https://eodhd.com/api"
 AV_BASE    = "https://www.alphavantage.co/query"

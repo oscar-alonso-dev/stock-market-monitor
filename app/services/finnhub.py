@@ -2,7 +2,7 @@ import httpx
 import os
 from datetime import datetime, timedelta
 
-FINNHUB_API_KEY = os.environ.get("FINNHUB_API_KEY")
+FINNHUB_API_KEY = os.getenv("FINNHUB_API_KEY", "")
 BASE_URL = "https://finnhub.io/api/v1"
 
 async def get_stock_quote(symbol: str):

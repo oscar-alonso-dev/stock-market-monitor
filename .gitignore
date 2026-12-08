@@ -13,3 +13,14 @@ k8s/secrets.yaml
 
 # Docker
 .dockerignore
+
+# Secrets y datos sensibles
+.env.*
+!.env.example
+*.env.txt
+**/ms_token.txt
+**/*token*.txt
+debug*_output.json
+page_visible.html
+morningstar_page.html
+holdings_debug.json

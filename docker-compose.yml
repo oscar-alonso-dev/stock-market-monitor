@@ -6,7 +6,7 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - FINNHUB_API_KEY=d6co4epr01qsiik2umv0d6co4epr01qsiik2umvg
+      - FINNHUB_API_KEY=${FINNHUB_API_KEY:-}
     restart: unless-stopped
 
   frontend:

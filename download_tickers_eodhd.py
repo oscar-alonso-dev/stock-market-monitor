@@ -16,7 +16,7 @@ Resultado: app/data/tickers_light.json con 50.000+ tickers
 import httpx, json, asyncio, os, time
 from pathlib import Path
 
-API_KEY = "69a1df0a3c8948.57484984"
+API_KEY = os.getenv("EODHD_KEY", "")
 BASE    = "https://eodhd.com/api"
 
 # Bolsas a descargar — cada una cuesta 1 API call del plan gratuito

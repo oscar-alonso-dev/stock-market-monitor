@@ -15,7 +15,7 @@ import json
 import time
 import httpx
 
-FINNHUB_API_KEY = os.environ.get("FINNHUB_API_KEY", "")
+FINNHUB_API_KEY = os.getenv("FINNHUB_API_KEY", "")
 BASE_URL = "https://finnhub.io/api/v1"
 
 # ── Tickers europeos y asiáticos conocidos ─────────────────────────────────
